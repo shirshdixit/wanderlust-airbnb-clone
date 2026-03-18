@@ -1,0 +1,75 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9 col-xl-8">
+        <div class="form-shell">
+            <p class="page-kicker">Host a place</p>
+            <h1 class="new-entry">Add a new listing</h1>
+            <p class="page-subtitle mb-4">Share a stay worth traveling for. Add the essentials and preview the location before publishing.</p>
+            <form method="post" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input type="text" name="listing[title]" placeholder="Enter title" class="form-control" required>
+                    <div class="valid-feedback">Looks good!</div>
+                    <div class="invalid-feedback">Please provide a Title</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea name="listing[description]" placeholder="Enter description" rows="6" cols="50"
+                        class="form-control" required></textarea>
+                    <div class="valid-feedback">Looks good!</div>
+                    <div class="invalid-feedback">Please provide a Description</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="image" class="form-label">Upload Image</label>
+                    <input type="file" name="listing[image]" class="form-control" required>
+                </div>
+
+                <div class="row">
+                    <div class="mb-3 col-md-4">
+                        <label for="price" class="form-label">Price</label>
+                        <input type="text" name="listing[price]" placeholder="Enter price" class="form-control"
+                            required>
+                        <div class="valid-feedback">Looks good!</div>
+                        <div class="invalid-feedback">Please provide a valid Price</div>
+                    </div>
+
+                    <div class="mb-3 col-md-8">
+                        <label for="country" class="form-label">Country</label>
+                        <input type="text" id="country" name="listing[country]" placeholder="Enter country" class="form-control"
+                            required>
+                        <div class="valid-feedback">Looks good!</div>
+                        <div class="invalid-feedback">Please provide a valid Country</div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" id="location" name="listing[location]" placeholder="Enter location" class="form-control"
+                        required>
+                    <div class="valid-feedback">Looks good!</div>
+                    <div class="invalid-feedback">Please provide a valid Location</div>
+                </div>
+
+                <div id="location-preview" class="card location-preview border-0 mb-4 d-none">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                            <div>
+                                <p class="text-uppercase small text-muted mb-1">Location preview</p>
+                                <h5 id="preview-heading" class="mb-1">Checking location...</h5>
+                                <p id="preview-status" class="text-muted mb-0">Type a location and country to preview it.</p>
+                            </div>
+                        </div>
+                        <div id="preview-map-wrapper" class="d-none">
+                            <gmp-map id="preview-map" zoom="10" map-id="<%= mapId %>" style="height: 280px"></gmp-map>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-dark add-btn">Add</button>
+            </form>
+        </div>
+    </div>
+</div>

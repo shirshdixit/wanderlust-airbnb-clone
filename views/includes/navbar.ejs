@@ -1,0 +1,54 @@
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/listings"><i class="fa-brands fa-airbnb"></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Explore</a>
+      </div>
+      <div class="navbar-nav ms-auto">
+        <form class="search-form" role="search" method="post" action="/listings/search">
+          <div class="search-meta">
+            <input
+              class="form-control search-input"
+              id="navbar-search"
+              name="search"
+              type="search"
+              placeholder="Search destinations"
+              aria-label="Search destinations"
+            />
+          </div>
+          <button class="btn search" type="submit" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+      </div>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listings/new">Become a host</a>
+        <% if(!currUser){ %>
+          <a class="nav-link auth-link" href="/signup"><b>Signup</b></a>
+          <a class="nav-link auth-link" href="/login"><b>Login</b></a>
+          <% } %>
+            <% if(currUser){ %>
+              <a class="nav-link auth-link" href="/logout"><b>Logout</b></a>
+              <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .navbar .auth-link {
+    color: #0d6efd;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .navbar .auth-link:hover {
+    color: #0a58ca;
+    border-bottom-color: #0a58ca;
+  }
+</style>

@@ -1,0 +1,21 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+<div class="error-shell">
+    <section class="error-card">
+        <div class="error-badge">
+            <i class="fa-solid fa-compass"></i>
+            <span>Something went off route</span>
+        </div>
+
+        <p class="page-kicker">Error <%= err.status || 500 %></p>
+        <h1 class="error-title"><%= err.message || "Something went wrong" %></h1>
+        <p class="error-copy">
+            The page you tried to open is unavailable right now. Head back to the listings and continue browsing from there.
+        </p>
+
+        <div class="error-actions">
+            <a href="/listings" class="btn add-btn error-btn">Back to Explore</a>
+            <a href="/" class="btn btn-outline-secondary error-btn-secondary">Go Home</a>
+        </div>
+    </section>
+</div>
